@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFO PMDF 2026 | Plataforma de Estudo</title>
+  <meta name="description" content="Site de estudo interativo para CFO PMDF 2026 com Pareto, checklist, quiz, flashcards, redação e timer.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">PM</span>
+      <div><strong>CFO PMDF 2026</strong><small>Estudo guiado por Pareto Recursivo</small></div>
+    </div>
+    <div class="actions">
+      <button id="themeToggle" class="ghost">🌙 Tema</button>
+      <a class="btn" href="assets/Apostila_CFO_PMDF_2026_Revisao_Completa.pdf" target="_blank">PDF</a>
+      <a class="btn secondary" href="assets/Apostila_CFO_PMDF_2026_Revisao_Completa.docx" target="_blank">Word</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <input id="search" type="search" placeholder="Buscar matéria, tópico, lei...">
+      <nav>
+        <button data-view="dashboard" class="nav active">📊 Painel</button>
+        <button data-view="materias" class="nav">📚 Matérias</button>
+        <button data-view="plano" class="nav">🗓️ Plano semanal</button>
+        <button data-view="quiz" class="nav">✅ Questões</button>
+        <button data-view="flashcards" class="nav">🧠 Flashcards</button>
+        <button data-view="redacao" class="nav">✍️ Discursiva</button>
+        <button data-view="timer" class="nav">⏱️ Pomodoro</button>
+      </nav>
+      <div class="mini-card">
+        <strong>Progresso geral</strong>
+        <div class="progress"><span id="globalProgress"></span></div>
+        <small id="globalText">0% concluído</small>
+      </div>
+    </aside>
+
+    <main id="app"></main>
+  </div>
+
+  <template id="tpl-dashboard">
+    <section class="hero">
+      <div>
+        <p class="kicker">Reta final com foco no que mais cai</p>
+        <h1>Apostila transformada em site interativo</h1>
+        <p>Use o painel para estudar por matéria, marcar tópicos dominados, resolver 300 questões autorais, revisar flashcards, treinar discursiva e controlar sessões de estudo.</p>
+        <div class="hero-actions">
+          <button class="btn" data-jump="materias">Começar pelas matérias</button>
+          <button class="btn secondary" data-jump="quiz">Resolver questões</button>
+        </div>
+      </div>
+      <div class="score-card">
+        <span>Questões autorais</span><strong id="qtdQuestoes">300</strong>
+        <small>com gabarito e comentários</small>
+      </div>
+    </section>
+    <section class="grid three" id="dashboardCards"></section>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
